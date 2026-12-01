@@ -1,11 +1,13 @@
 #
 # mu project makefile
 #
-.PHONY: help world install dist release emacs tests/base tests/regression tests/current tests/report install uninstall
+.PHONY: help world world-darwin install dist release emacs tests/base tests/regression tests/current tests/report install uninstall
 
 help:
 	@echo "mu project makefile -----------------"
+	@echo "    emacs - set up maintainer's emacs environment"
 	@echo "    world - compile for release and build distribution"
+	@echo "    world-darwin - compile for release and build distribution"
 	@echo "    release - compile for release"
 	@echo "    dist - build distribution (needed for testing debug builds)"
 	@echo "    tests/regression - run regression tests"
@@ -17,8 +19,12 @@ help:
 
 world: release dist
 
+world-darwin: release dist-darwin
+
 dist:
 	@make -C dist TARGET_FEATURE="" --no-print-directory
+dist-darwin:
+	@make -C dist INSTALL=ginstall TARGET_FEATURE="" --no-print-directory
 release:
 	@cargo build --release --workspace
 

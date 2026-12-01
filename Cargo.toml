@@ -48,12 +48,12 @@ futures-locks = "0.7"
 lite-json = "0.2"
 memmap = "0.7"
 modular-bitfield = "0.13"
-nix = {version = "0.31", features = [ "feature" ]}
+nix = {version = "0.32", features = [ "feature" ]}
 num_enum = "0.7"
 page_size = "0.6"
 perf_monitor = "0.2"
 smol = "2.0"
-socket = "0.0"
+# socket = "0.0"
 timer = "0.2"
 
 [lints.clippy]
@@ -76,5 +76,5 @@ needless_bool = "deny"
 [target.'cfg(not(target_os = "macos"))'.dependencies]
 sysinfo_dot_h = "0.2"
 
-[target.'cfg(not(target_env = "msvc"))'.dependencies]
-tikv-jemallocator = "0.7"
+# [target.'cfg(not(target_env = "msvc"))'.dependencies]
+# tikv-jemallocator = "0.7"

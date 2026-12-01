@@ -58,7 +58,7 @@ Most of our core computational frameworks are built on static systems and are fr
 
 - *mu*, a small, configurable runtime library and language
 - *mu-sys*, minimal POSIX command suitable for containers
-- *procyon*, a native code compiler (see *mu-tools*)
+- *procyon*, a native code compiler
 - *mu-dev* , a cargo-like development and packaging utility
 - *mu-repl* , a configurable interactive tool for exploration and debugging 
 - small and simple installation
@@ -79,6 +79,7 @@ Most of our core computational frameworks are built on static systems and are fr
 
 *mu* runtime builds are targeted to:
 
+- Xx86-64 and AArch-64 MacOSX distributions
 - x86-64 and AArch-64 Linux distributions
 - x86-64 WSL
 
@@ -172,12 +173,12 @@ The `/opt/mu` directory is hardwired into several tools and the release mechanis
 version 0.2.18 is built with rustc 1.94.0
 version 0.2.19 and 0.2.20 are built with rustc 1.95.0
 version 0.2.21 is built with rustc 1.96.0
-version 0.2.22 is built with rustc 1.97.1
+version 0.2.22 is built with rustc 1.100.0
 ```
 
-The *mu* runtime is a native code program that must be built for the target CPU architecture. The runtime build system requires only a `rust` development environment, `rust-fmt`, `clippy` and the  GNU `make` utility. The instructions below assume a developmentt system with `apt` package management.
+The *mu* runtime is a native code program that must be built for the target CPU architecture. The runtime build system requires only a `rust` development environment, `rust-fmt`, `clippy` and the  GNU `make` and *install* utilities. The instructions below assume a developmentt system with `apt` package management.
 
-Tests, performance, tools, and regression metrics require some version of `python 3` and `/usr/bin/time`.
+Tests, performance, tools, and regression metrics require a minimum of *python 3.10* and `/usr/bin/time`.
 
 ```
 sudo apt install time
@@ -203,6 +204,24 @@ Having built and installed `mu`,  establish the current directory as a `mu-dev` 
 ```
 
 Note: the *makefile* installation mechanism does not remove the installation directory before writing it and changes to directory structure and files will accumulate.
+
+
+
+#### Notes on building with macOSX
+
+------
+
+The *mu* distribution image tarball is created with SYSV *install*. Darwin does not install this utility by default. The project Makefile supplies a MacOSX-specific build rule which uses *ginstall*.
+
+```
+% make world-macos
+```
+
+As provided by the Homebrew package manager, *ginstall* can be installed with:
+
+```
+% brew install ginstall
+```
 
 
 
@@ -309,7 +328,7 @@ The distribution includes a command line tool for running and interacting with t
 *rlwrap* makes the *repl* listener much more useful, with command history and line editing.
 
 ```
-% alias ,repl='rlwrap repl'
+% alias ,repl='rlwrap mu-repl'
 ```
 
 Depending on your version of *rlwrap*, *,repl* may exhibit odd echoing behavior. Adding
