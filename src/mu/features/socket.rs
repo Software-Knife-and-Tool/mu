@@ -23,7 +23,7 @@ use {
             vector::{Vector, VectorType},
         },
     },
-    socket,
+    // socket,
 };
 
 pub trait Socket {
@@ -54,12 +54,13 @@ impl Socket for Feature {
                 ("write", 9, Feature::socket_write),
             ]),
             symbols: Some(vec![
-                ("AF_UNIX", socket::AF_UNIX.into()),
-                ("AF_INET", socket::AF_INET.into()),
-                ("AF_INET6", socket::AF_INET6.into()),
-                ("IPPROTO_IP", socket::IPPROTO_IP.into()),
-                ("IPPROTO_IPV6", socket::IPPROTO_IPV6.into()),
-                ("IPPROTO_RAW", socket::IPPROTO_RAW.into()),
+                /*
+                ("AF_UNIX", Socket::AF_UNIX.into()),
+                ("AF_INET", Socket::AF_INET.into()),
+                ("AF_INET6", Socket::AF_INET6.into()),
+                ("IPPROTO_IP", Socket::IPPROTO_IP.into()),
+                ("IPPROTO_IPV6", Socket::IPPROTO_IPV6.into()),
+                ("IPPROTO_RAW", Socket::IPPROTO_RAW.into()),
                 ("IPPROTO_TCP", socket::IPPROTO_TCP.into()),
                 ("IPV6_ADD_MEMBERSHIP", socket::IPV6_ADD_MEMBERSHIP.into()),
                 ("IPV6_DROP_MEMBERSHIP", socket::IPV6_DROP_MEMBERSHIP.into()),
@@ -80,6 +81,7 @@ impl Socket for Feature {
                 ("SO_KEEPALIVE", socket::SO_KEEPALIVE.into()),
                 ("SO_REUSEADDR", socket::SO_REUSEADDR.into()),
                 ("TCP_NODELAY", socket::TCP_NODELAY.into()),
+                */
             ]),
             namespace: "feature/socket".into(),
         }
