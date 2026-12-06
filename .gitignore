@@ -2,7 +2,7 @@
 *.sys
 *.fasl
 .mu-dev
-.mu-replrc
+.mu-repl
 .dir-locals.el
 TAGS
 Cargo.lock

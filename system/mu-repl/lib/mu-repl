@@ -4,8 +4,9 @@
         "pages": "2048",
         "gc-mode": "auto"
     },
-    "lib": [ "core" ],
+    "lib": [ "core.sys" ],
     "require": [ ],
-    "loader": "core:load",
+    "reader": "core",
+    "loader": "core:read",  
     "load": [ ]
 }
