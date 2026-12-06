@@ -19,11 +19,13 @@ use {
 fn rc_(env: &Env, rc: &Rc) -> (String, Option<Vec<String>>) {
     let options = rc.options.clone();
 
+    //    println!("reader: {0:?}", rc.reader);
     let reader = match &rc.reader {
         Some(reader) => &reader,
         None => "mu",
     };
 
+    //    println!("lib: {0:?}", rc.lib);
     match &rc.lib {
         Some(vec) => {
             for sys in vec {
@@ -42,6 +44,7 @@ fn rc_(env: &Env, rc: &Rc) -> (String, Option<Vec<String>>) {
         None => (),
     };
 
+    //    println!("require: {0:?}", rc.require);
     match &rc.require {
         Some(vec) => {
             for module in vec {
@@ -60,6 +63,7 @@ fn rc_(env: &Env, rc: &Rc) -> (String, Option<Vec<String>>) {
         None => (),
     };
 
+    //    println!("loader: {0:?}", rc.loader);
     let loader = match &rc.loader {
         Some(loader) => &loader,
         None => "mu",
@@ -68,6 +72,7 @@ fn rc_(env: &Env, rc: &Rc) -> (String, Option<Vec<String>>) {
     match &rc.load {
         Some(vec) => {
             for path in vec {
+                println!("loading: {0:?}", path);
                 match loader {
                     "mu" => match Mu::load(&env, &path) {
                         Ok(_) => (),
@@ -100,14 +105,19 @@ fn rc_(env: &Env, rc: &Rc) -> (String, Option<Vec<String>>) {
         None => (),
     };
 
+    //    println!("returns: {0:?}", reader);
     (reader.to_string(), options)
 }
 
 pub fn main() {
     let mut config_json = None;
-    for path in vec!["./.mu-replrc", "~/.mu-replrc"] {
+
+    for path in vec!["./.mu-repl", "~/.mu-repl"] {
+        println!("loading {path}");
         if fs::metadata(path).is_ok() {
-            config_json = Some(fs::read_to_string(path).expect("mu-load: failed to read .mu-repl"));
+            config_json =
+                Some(fs::read_to_string(path).expect("mu-repl: failed to read rc {path}"));
+            break;
         }
     }
 

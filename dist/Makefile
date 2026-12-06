@@ -71,7 +71,7 @@ dist:
 	@$(INSTALL) -D -m 644 -t $(PACKAGE)/lib/format $(LIB)/sys/format/*.l $(LIB)/sys/format/*.def
 	@$(INSTALL) -D -m 644 -t $(PACKAGE)/lib/fasl $(LIB)/sys/fasl/*.l $(LIB)/sys/fasl/*.def
 	@$(INSTALL) -D -m 644 -t $(PACKAGE)/lib/image $(LIB)/sys/image/*.l $(LIB)/sys/image/*.def
-	@$(INSTALL) -D -m 644 -t $(PACKAGE)/lib/mu-repl $(UTILS)/mu-repl/lib/mu-replrc
+	@$(INSTALL) -D -m 644 -t $(PACKAGE)/lib/mu-repl $(UTILS)/mu-repl/lib/mu-repl
 
 	@for module in $(MODULES); do	\
 	    $(INSTALL) -D -m 644 -t $(PACKAGE)/modules/$$module $(LIB)/modules/$$module/*.l;		\
