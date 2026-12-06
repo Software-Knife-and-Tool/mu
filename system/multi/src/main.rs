@@ -33,7 +33,7 @@ fn rc_(env: &Env, rc: &Rc) -> (String, Option<Vec<String>>) {
                     Ok(_) => (),
                     Err(ex) => {
                         eprintln!(
-                            "mu-repl: failed to load /opt/mu/lib/{sys}, {}",
+                            "multi: failed to load /opt/mu/lib/{sys}, {}",
                             Mu::exception_string(&env, &ex)
                         );
                         std::process::exit(-1)
@@ -52,7 +52,7 @@ fn rc_(env: &Env, rc: &Rc) -> (String, Option<Vec<String>>) {
                     Ok(_) => (),
                     Err(ex) => {
                         eprintln!(
-                            "mu-repl: failed to load module {module}, {}",
+                            "multi: failed to load module {module}, {}",
                             Mu::exception_string(&env, &ex)
                         );
                         std::process::exit(-1)
@@ -72,13 +72,13 @@ fn rc_(env: &Env, rc: &Rc) -> (String, Option<Vec<String>>) {
     match &rc.load {
         Some(vec) => {
             for path in vec {
-                println!("loading: {0:?}", path);
+                // println!("loading: {0:?}", path);
                 match loader {
                     "mu" => match Mu::load(&env, &path) {
                         Ok(_) => (),
                         Err(ex) => {
                             eprintln!(
-                                "mu-repl: failed to load {path}, {}",
+                                "multi: failed to load {path}, {}",
                                 Mu::exception_string(&env, &ex)
                             );
                             std::process::exit(-1)
@@ -86,13 +86,13 @@ fn rc_(env: &Env, rc: &Rc) -> (String, Option<Vec<String>>) {
                     },
                     _ => {
                         if rc.option("verbose") {
-                            println!("mu-repl: loading: {path}")
+                            println!("multi: loading: {path}")
                         }
                         match Mu::eval_str(&env, &format!("(core:load \"{path}\")")) {
                             Ok(_) => (),
                             Err(ex) => {
                                 eprintln!(
-                                    "mu-repl: failed to load {path}, {}",
+                                    "multi: failed to load {path}, {}",
                                     Mu::exception_string(&env, &ex)
                                 );
                                 std::process::exit(-1)
@@ -112,11 +112,9 @@ fn rc_(env: &Env, rc: &Rc) -> (String, Option<Vec<String>>) {
 pub fn main() {
     let mut config_json = None;
 
-    for path in vec!["./.mu-repl", "~/.mu-repl"] {
-        println!("loading {path}");
+    for path in vec!["./.multi", "~/.multi"] {
         if fs::metadata(path).is_ok() {
-            config_json =
-                Some(fs::read_to_string(path).expect("mu-repl: failed to read rc {path}"));
+            config_json = Some(fs::read_to_string(path).expect("multi: failed to read rc {path}"));
             break;
         }
     }
@@ -125,5 +123,5 @@ pub fn main() {
     let env = Mu::env(&rc.config);
 
     let (reader, _) = rc_(&env, &rc);
-    repl::repl(&env, reader).expect("mu-repl: listener error");
+    repl::repl(&env, reader).expect("multi: listener error");
 }

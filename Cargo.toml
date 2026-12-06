@@ -7,11 +7,11 @@ authors = ["James M. Putnam <putnamjm.design@gmail.com>"]
 
 [workspace]
 members = [
-    "system/mu-dev",
-    "system/mu-repl",
     "src/mu-exec",
     "src/mu-server",
-    "src/mu-sys"
+    "src/mu-sys",
+    "system/multi",
+    "system/mu-dev"
 ]
 resolver = "2"
 

@@ -2,7 +2,7 @@
 //  SPDX-License-Identifier: MIT
 
 use {
-    lite_json::{json::JsonValue, json_parser, Serialize},
+    lite_json::{Serialize, json::JsonValue, json_parser},
     mu::{Config, Mu},
     std::str,
 };

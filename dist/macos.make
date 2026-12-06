@@ -15,7 +15,7 @@ VERSION := $(shell cargo pkgid | sed 's/.*\///' | sed 's/#/-/')
 # │   ├── fasl
 # │   ├── format
 # │   ├── image
-# │   └── mu-repl
+# │   └── multi
 # ├── modules
 # │   ├── common
 # │   │   ├── describe
@@ -70,7 +70,7 @@ dist:
 	@ginstall -D -m 644 -t $(PACKAGE)/lib/format $(LIB)/sys/format/*.l $(LIB)/sys/format/*.def
 	@ginstall -D -m 644 -t $(PACKAGE)/lib/fasl $(LIB)/sys/fasl/*.l $(LIB)/sys/fasl/*.def
 	@ginstall -D -m 644 -t $(PACKAGE)/lib/image $(LIB)/sys/image/*.l $(LIB)/sys/image/*.def
-	@ginstall -D -m 644 -t $(PACKAGE)/lib/mu-repl $(UTILS)/mu-repl/lib/mu-replrc
+	@ginstall -D -m 644 -t $(PACKAGE)/lib/multi $(UTILS)/multi/lib/multi
 
 	@for module in $(MODULES); do	\
 	    ginstall -D -m 644 -t $(PACKAGE)/modules/$$module $(LIB)/modules/$$module/*.l;	\
