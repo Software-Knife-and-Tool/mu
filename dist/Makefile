@@ -16,7 +16,7 @@ INSTALL ?= install
 # │   ├── fasl
 # │   ├── format
 # │   ├── image
-# │   └── mu-repl
+# │   └── multi
 # ├── modules
 # │   ├── common
 # │   │   ├── describe
@@ -35,7 +35,7 @@ SRC = ../src
 LIB = ../src/lib
 UTILS = ../system
 
-BIN = mu-sys mu-exec mu-server mu-repl mu-dev
+BIN = mu-sys mu-exec mu-server multi mu-dev
 
 # SYS = deftype.sys core.sys fasl.sys format.sys image.sys module.sys
 
@@ -71,7 +71,7 @@ dist:
 	@$(INSTALL) -D -m 644 -t $(PACKAGE)/lib/format $(LIB)/sys/format/*.l $(LIB)/sys/format/*.def
 	@$(INSTALL) -D -m 644 -t $(PACKAGE)/lib/fasl $(LIB)/sys/fasl/*.l $(LIB)/sys/fasl/*.def
 	@$(INSTALL) -D -m 644 -t $(PACKAGE)/lib/image $(LIB)/sys/image/*.l $(LIB)/sys/image/*.def
-	@$(INSTALL) -D -m 644 -t $(PACKAGE)/lib/mu-repl $(UTILS)/mu-repl/lib/mu-repl
+	@$(INSTALL) -D -m 644 -t $(PACKAGE)/lib/multi $(UTILS)/multi/lib/multi
 
 	@for module in $(MODULES); do	\
 	    $(INSTALL) -D -m 644 -t $(PACKAGE)/modules/$$module $(LIB)/modules/$$module/*.l;		\

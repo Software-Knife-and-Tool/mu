@@ -1,10 +1,13 @@
 [package]
-name = "mu-repl"
-version = "0.0.8"
-edition = "2021"
+name = "multi"
+version = "0.0.10"
+edition = "2024"
+license = "MIT" 
+authors = ["James M. Putnam <putnamjm.design@gmail.com>"]
 
 [dependencies]
 lite-json = "0.2"
+toml = "1.2"
 mu = { path = "../.." }
 
 [target.'cfg(not(target_env = "msvc"))'.dependencies]
